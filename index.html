@@ -20,6 +20,15 @@
 </head>
 <body>
 <style>
+@font-face{font-family:"Big Shoulders Display";font-weight:600;font-display:swap;src:url(fonts/big-shoulders-display-600.woff2) format("woff2");}
+@font-face{font-family:"Big Shoulders Display";font-weight:700;font-display:swap;src:url(fonts/big-shoulders-display-700.woff2) format("woff2");}
+@font-face{font-family:"Big Shoulders Display";font-weight:800;font-display:swap;src:url(fonts/big-shoulders-display-800.woff2) format("woff2");}
+@font-face{font-family:"IBM Plex Sans";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-400.woff2) format("woff2");}
+@font-face{font-family:"IBM Plex Sans";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-500.woff2) format("woff2");}
+@font-face{font-family:"IBM Plex Sans";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-600.woff2) format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-mono-400.woff2) format("woff2");}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-mono-500.woff2) format("woff2");}
+@font-face{font-family:"Courier Prime";font-weight:700;font-display:swap;src:url(fonts/courier-prime-700.woff2) format("woff2");}
 /* layout: short hero, one compact rotating "how I build" card (no stacked
    blocks), then an app style stage (tabs + animated schematic) as the
    centerpiece sized to need less scroll, then field evidence and contact.
@@ -76,6 +85,8 @@ header.top nav{display:flex;gap:16px;font-size:13px;color:var(--muted);}
 header.top nav a{color:var(--muted);text-decoration:none;white-space:nowrap;}
 header.top .mark{white-space:nowrap;}
 @media (max-width:480px){header.top nav{gap:12px;}header.top nav .long{display:none;}header.top nav a[href="#field"]{text-transform:capitalize;}}
+@media (max-width:380px){header.top nav{gap:9px;font-size:12.5px;}header.top .mark{font-size:13px;}}
+@media (max-width:340px){header.top nav a[href="#skills"]{display:none;}}
 header.top nav a:hover,header.top nav a:focus-visible{color:var(--ink);}
 
 /* ---------- compact hero ---------- */
@@ -243,7 +254,7 @@ section.process{padding-block:10px 18px;}
 }
 .rolo-tab:hover{filter:brightness(1.25);}
 .rolo-tab.active{background:var(--accent);border-color:var(--accent);color:#231405;transform:translateX(5px);}
-.flowhint{font-size:13px;color:var(--line);margin:12px 0 0;}
+.flowhint{font-size:13px;color:var(--muted);margin:12px 0 0;}
 /* desktop: context and a stage index on the left, the card on the right,
    so the card sits in a composition instead of floating in empty panel */
 .wf{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:44px;align-items:center;padding:26px 28px;}
@@ -522,32 +533,91 @@ section.field{padding-block:14px 6px;}
 }
 @media (prefers-reduced-motion:reduce){.sites-play,.sites-pick{transition:none;}}
 
+/* ---------- latest builds: one lead build with its numbers, then three shorter ones ---------- */
+section.latest{padding-block:10px 18px;}
+.lb{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:14px;}
+.lb-lead{background:var(--panel);border-radius:14px;padding:22px 24px;grid-row:span 3;display:flex;flex-direction:column;gap:12px;}
+.lb-item{background:var(--panel);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;}
+.lb-kicker{margin:0;font-size:13px;color:var(--accent);font-weight:500;}
+.lb h3{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:22px;line-height:1.1;text-wrap:balance;}
+.lb-lead h3{font-size:28px;}
+.lb p{margin:0;color:var(--muted);font-size:15px;line-height:1.55;text-wrap:pretty;}
+.lb-lead p{font-size:15.5px;}
+.lb-stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 0;}
+.lb-stats div{background:var(--bg2);border-radius:10px;padding:12px 14px;min-width:0;}
+.lb-stats dt{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:800;font-size:30px;line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;}
+.lb-stats dd{margin:6px 0 0;font-size:13.5px;line-height:1.4;color:var(--muted);}
+.lb-go{align-self:flex-start;margin-top:auto;padding-top:4px;font-size:14px;font-weight:600;color:var(--good);text-decoration:none;min-height:44px;display:inline-flex;align-items:center;}
+.lb-go:hover,.lb-go:focus-visible{text-decoration:underline;text-underline-offset:3px;}
+.lb-go:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+.lb-note{font-size:13.5px !important;}
+@media (max-width:860px){.lb{grid-template-columns:1fr;}.lb-lead{grid-row:auto;padding:18px;}.lb-lead h3{font-size:24px;}}
+
+/* ---------- claude code skills: a parts list, the way a drawing sheet lists its parts ---------- */
+section.skills{padding-block:14px 18px;}
+.parts{background:var(--panel);border-radius:14px;padding:6px 0;margin:0;list-style:none;counter-reset:part;}
+.part{counter-increment:part;display:grid;grid-template-columns:220px minmax(0,1fr) minmax(0,1fr);gap:6px 26px;padding:18px 22px;}
+.part + .part{background-image:linear-gradient(90deg,transparent 22px,var(--line-soft) 22px,var(--line-soft) calc(100% - 22px),transparent calc(100% - 22px));background-size:100% 1px;background-repeat:no-repeat;}
+.part-name{min-width:0;}
+.part-name::before{content:counter(part,decimal-leading-zero);display:block;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:2px;}
+.part-name h3{margin:0;font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:21px;line-height:1.1;}
+.part-fact{display:block;margin-top:6px;font-size:13.5px;font-weight:600;color:var(--accent);}
+.part-name a{display:inline-flex;align-items:center;min-height:44px;font-size:14px;font-weight:600;color:var(--good);text-decoration:none;}
+.part-name a:hover,.part-name a:focus-visible{text-decoration:underline;text-underline-offset:3px;}
+.part-name a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+.part p{margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty;}
+.part p b{display:block;font-size:13px;font-weight:600;color:var(--ink);margin-bottom:3px;}
+.parts-foot{margin:10px 0 0;font-size:13.5px;color:var(--muted);max-width:70ch;}
+@media (max-width:860px){
+  .part{grid-template-columns:1fr;padding:16px 18px;gap:10px;}
+  .part + .part{background-image:linear-gradient(90deg,transparent 18px,var(--line-soft) 18px,var(--line-soft) calc(100% - 18px),transparent calc(100% - 18px));}
+}
+
+/* ---------- skill set: what I can do, each tied to work on this page ---------- */
+section.skillset{padding-block:14px 18px;}
+.caps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:0;}
+.cap:last-child{grid-column:1/-1;}
+@media (max-width:900px){.caps{grid-template-columns:repeat(2,minmax(0,1fr));}}
+@media (max-width:600px){.caps{grid-template-columns:1fr;}}
+.cap{background:var(--panel);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px;min-width:0;}
+.cap dt{font-family:"Big Shoulders Display",sans-serif;font-weight:700;font-size:20px;line-height:1.15;color:var(--ink);text-wrap:balance;}
+.cap dd{margin:0;font-size:15px;line-height:1.55;color:var(--muted);text-wrap:pretty;}
+.cap dd.seen{margin-top:auto;padding-top:4px;font-size:14px;color:var(--good);}
+
 footer{
   background:var(--panel);border-radius:14px;padding:20px 22px;margin-top:22px;
+  max-width:1100px;margin-inline:auto;
   display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;align-items:baseline;
   color:var(--muted);font-size:14px;
 }
 footer a{color:var(--good);font-weight:600;text-decoration:none;padding:6px 0;}
 footer a:hover,footer a:focus-visible{text-decoration:underline;text-underline-offset:3px;}
 footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px;}
+.skip{position:absolute;left:12px;top:-60px;z-index:60;padding:10px 14px;border-radius:8px;background:var(--accent);color:#231405;font-weight:600;text-decoration:none;}
+.skip:focus{top:10px;}
+main:focus{outline:none;}
 </style>
 
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Courier+Prime:wght@700&display=swap"> <!-- taste-skill-ignore: mono here loads only the schematic diagram's annotation face; Courier Prime is the typed label on the workflow index cards -->
+<!-- fonts are self-hosted (fonts/, OFL licences beside them) so no visitor IP goes to Google. taste-skill-ignore: mono here loads only the schematic diagram's annotation face; Courier Prime is the typed label on the workflow index cards -->
+<link rel="preload" href="fonts/ibm-plex-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/big-shoulders-display-800.woff2" as="font" type="font/woff2" crossorigin>
 
 <canvas id="emberLayer"></canvas>
 <canvas id="sparkLayer"></canvas>
 
+<a class="skip" href="#main">Skip to content</a>
 <header class="top">
   <span class="mark">Mark Elwood</span>
   <nav>
     <a href="#stage">Systems</a>
-    <a href="#web">Web design</a>
+    <a href="#web">Web<span class="long"> design</span></a>
+    <a href="#skills">Skills</a>
     <a href="#field"><span class="long">Field </span>evidence</a>
     <a href="#contact">Contact</a>
   </nav>
 </header>
 
-<div class="wrap">
+<main class="wrap" id="main" tabindex="-1">
 
   <section class="hero">
     <h1 class="headline" id="headline">
@@ -560,7 +630,59 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
       <span class="chip">AWS D17.1, Aerospace Certified</span>
       <span class="chip">Claude Code directed</span>
       <span class="chip">1:1 scale, live production</span>
+      <a class="chip demo-link" href="#latest">Latest builds &#8595;</a>
       <a class="chip demo-link" href="#web">Web design: 3 live sites &#8595;</a>
+    </div>
+  </section>
+
+  <section class="skillset" id="capabilities">
+    <h2>Skill set</h2>
+    <p class="section-sub">What I bring, each one tied to work on this page. I design every system and direct the code through Claude Code.</p>
+    <dl class="caps">
+      <div class="cap"><dt>AI agents with approval guardrails</dt><dd>Agents that act through a fixed set of tools, with risky moves held in code until a person approves them.</dd><dd class="seen">Studio DAW mixing agent &middot; eBay listing assistant</dd></div>
+      <div class="cap"><dt>Workflow automation and data pipelines</dt><dd>Scheduled jobs that pull a feed, find what changed and publish only that, with limits on big changes and a log of every run.</dd><dd class="seen">Catalog sync &middot; Diamond Desk &middot; an 84,400-product Google feed</dd></div>
+      <div class="cap"><dt>Web and UI design, tested on phones</dt><dd>Its own typefaces and layout for each site, browser tests at phone width, and a final check on a real iPhone.</dd><dd class="seen">Three live sites &middot; this portfolio</dd></div>
+      <div class="cap"><dt>3D and three.js</dt><dd>Parametric CAD turned into light web viewers with a custom diamond shader; model downloads cut by 2.5&times; so they open quickly on a phone.</dd><dd class="seen">Client 3D previews &middot; the two rings below</dd></div>
+      <div class="cap"><dt>Computer vision try-on</dt><dd>Hand and face landmarks from Google MediaPipe, with real-world scale taken from the iris or the product's known size.</dd><dd class="seen">Virtual try-on for rings and earrings</dd></div>
+      <div class="cap"><dt>Specs, tests and checklists</dt><dd>A written spec before any code, automated tests after it, and skills that make every check repeatable.</dd><dd class="seen">143 DAW self-checks &middot; website build ladder &middot; <span style="white-space:nowrap">pre-deploy check</span></dd></div>
+      <div class="cap"><dt>Security and responsible disclosure</dt><dd>I found exposed logins in a client's supplier's API, reported them in plain language and followed up until they were removed.</dd><dd class="seen">Security Disclosure, under Sample systems shipped</dd></div>
+    </dl>
+  </section>
+
+  <section class="latest" id="latest">
+    <h2>Latest builds</h2>
+    <p class="section-sub">My newest work, from October to December 2026. I designed each one and directed the build through Claude Code.</p>
+    <div class="lb">
+      <article class="lb-lead">
+        <p class="lb-kicker">Desktop audio software &middot; November 2026</p>
+        <h3>Studio DAW, with a Claude mixing agent</h3>
+        <p>A full desktop audio workstation in C++ and JUCE: a real-time engine with plugin delay compensation, multitrack recording, editing, automation, a tempo map and stem export, plus VST3 and Audio Unit plugin hosting with crash-safe scanning. A built-in Claude agent mixes inside the session through ten tools, reading the mix, setting plugin parameters, adding plugins, routing audio and writing automation.</p>
+        <p>The guardrails are enforced in code rather than left to the prompt. Moves on the master bus, gain jumps over 6&nbsp;dB and limiter ceilings near 0&nbsp;dBFS wait for approval, and every change goes into a before-and-after log with A/B listening and one-click undo. To keep the cost of each request down, the song is measured locally, a lead model plans the mix and smaller models handle the individual tracks.</p>
+        <dl class="lb-stats">
+          <div><dt>298 of 299</dt><dd>installed plugins passed an automated load test</dd></div>
+          <div><dt>143</dt><dd>automated self-checks, plus a live audio loopback test</dd></div>
+          <div><dt>10</dt><dd>tools the agent mixes through</dd></div>
+          <div><dt>3</dt><dd>control modes: Manual, Assisted and Takeover</dd></div>
+        </dl>
+        <p class="lb-note">Built for my own music production; not released publicly.</p>
+      </article>
+      <article class="lb-item">
+        <p class="lb-kicker">Live on the jewelry store &middot; since October 2026</p>
+        <h3>Virtual try-on for rings and earrings</h3>
+        <p>A shopper opens the camera from a product page and sees the ring on their hand, or the earring on their ear, at its estimated real size. For earrings the iris sets the scale; on my own ear the estimate came to 68&nbsp;mm against a ruler reading of 68&nbsp;mm. Consent comes before the camera, and the photo is deleted as soon as the jewelry is placed.</p>
+        <a class="lb-go" href="#stage" data-open="tryon">How it works &#8595;</a>
+      </article>
+      <article class="lb-item">
+        <p class="lb-kicker">Client work &middot; since October 2026</p>
+        <h3>3D previews for custom jewelry clients</h3>
+        <p>A client's request becomes a parametric CAD model, with manufacturing rules checked in code before anything is cast. The client turns the piece on their own phone from a private link and asks for changes until they sign off. The chevron wedding band further down went to a real customer this way.</p>
+        <a class="lb-go" href="#field">See it in 3D &#8595;</a>
+      </article>
+      <article class="lb-item">
+        <p class="lb-kicker">Personal project &middot; December 2026</p>
+        <h3>Life Board, a private task board</h3>
+        <p>A web app I built for my own day, kept on my iPhone as a Home Screen app instead of an App Store app. It signs in with a Face ID passkey and remembers a device for 30 days. A scheduled job adds new tasks and closes one only when it finds proof the job is done, so nothing has to be checked off twice; a Siri shortcut or a Claude chat can add tasks too.</p>
+      </article>
     </div>
   </section>
 
@@ -612,7 +734,7 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
     <div class="demopanel">
       <div class="scene" id="scene">
         <div class="sc sc-file" id="scFile">
-          <svg class="fileicon" id="fileIcon" viewBox="0 0 48 56">
+          <svg class="fileicon" id="fileIcon" viewBox="0 0 48 56" aria-hidden="true">
             <path class="body" d="M8 2h24l8 8v44H8z" stroke-width="2"/>
             <path class="fold" d="M32 2l8 8h-8z" stroke-width="2" stroke-linejoin="round"/>
             <g class="line" stroke-width="1.6">
@@ -623,7 +745,7 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
             </g>
           </svg>
           <div class="filename">Daily_Stock_Update</div>
-          <svg class="cursor" id="cursor" viewBox="0 0 24 24"><path d="M4 2l14 8-6 2 4 7-3 2-4-7-4 4z" stroke-width="1"/></svg>
+          <svg class="cursor" id="cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 2l14 8-6 2 4 7-3 2-4-7-4 4z" stroke-width="1"/></svg>
           <span class="clickring" id="clickring"></span>
         </div>
 
@@ -642,6 +764,44 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
       </div>
       <div class="dbanner" id="dBanner">Opening today's price list&hellip;</div>
     </div>
+  </section>
+
+  <section class="skills" id="skills">
+    <h2>Claude Code skills</h2>
+    <p class="section-sub">A skill is a written playbook Claude Code loads before a certain kind of job. I design my own from real projects: when something breaks or I make a call, the lesson goes into the skill, so the next build starts with it instead of repeating the mistake.</p>
+    <ol class="parts">
+      <li class="part">
+        <div class="part-name"><h3>Website build ladder</h3><span class="part-fact">10 rungs, climbed in order</span></div>
+        <p><b>The problem</b>AI-built sites tend to look alike and fall apart on a phone, and &ldquo;should be fine&rdquo; isn't a test.</p>
+        <p><b>How it works</b>Every site or page climbs ten rungs in order: content, design, polish, phone traps, motion, loading, tests, security, putting it live, and a last look on a real iPhone. A rung passes only with evidence: a screenshot, a measurement or a test result. Each iPhone trap on the list broke a real site first.</p>
+      </li>
+      <li class="part">
+        <div class="part-name"><h3>Pre-deploy check</h3><span class="part-fact">Any failure blocks the release</span><a href="https://github.com/markelwo159-byte/pre-deploy-check" target="_blank" rel="noopener">Public on GitHub &#8599;</a></div>
+        <p><b>The problem</b>Most security holes in AI-built apps come from the same short list, and an agent writes code faster than anyone can review it by hand.</p>
+        <p><b>How it works</b>One check before anything goes live. A script looks for leaked keys, risky code, visitor-privacy leaks such as fonts loaded from Google, weak security headers and exposed files. Claude then walks the review a script can't do: 12 common attacks on AI-built apps tried against a local copy, an accessibility scan, and the questions a business customer's security team asks about user roles, audit logs and keeping each customer's data apart.</p>
+      </li>
+      <li class="part">
+        <div class="part-name"><h3>Anti-lawsuit storefront</h3><span class="part-fact">After every store change, and monthly</span></div>
+        <p><b>The problem</b>An online store can be sued over an accessibility gap, a missing privacy disclosure or a product claim it can't back up.</p>
+        <p><b>How it works</b>An audit of the jewelry store's legal pages, privacy, product claims and WCAG 2.2 AA accessibility at desktop, tablet and phone sizes. It walks the whole site by keyboard and saves what a screen reader would say aloud. Every new rule goes into the store's profile, so the audit grows with each lesson.</p>
+      </li>
+      <li class="part">
+        <div class="part-name"><h3>Jewelry pav&eacute; house rules</h3><span class="part-fact">At least 3 prongs on every stone</span></div>
+        <p><b>The problem</b>Stone-set CAD can look right on screen and still fail at the bench: a stone held by two prongs, prongs fused together, a prong sitting on a wall.</p>
+        <p><b>How it works</b>Rules for every stone-set piece, sized from trade guides. Each stone is held by at least three prongs that really overlap its edge, prongs never touch, and prong size scales with the stone. A check runs after every build, stops on a failure and draws a red map of any stone that's short of prongs.</p>
+      </li>
+      <li class="part">
+        <div class="part-name"><h3>Ad build checklist</h3><span class="part-fact">A preflight check after every build</span></div>
+        <p><b>The problem</b>One letterboxed Story ad slipped through, and swapping the image on live ads once took seven of them offline for a day before anyone noticed.</p>
+        <p><b>How it works</b>Loaded before any Facebook or Instagram ad work for the store. Every image gets a feed size and a true full-screen 9:16 version, copy follows the store's rules, and a changed ad is rebuilt as a new one instead of edited live. A preflight script then checks every ad, and an ad doesn't count as live until it passes.</p>
+      </li>
+      <li class="part">
+        <div class="part-name"><h3>Stream clipping</h3><span class="part-fact">Nothing posts on its own</span></div>
+        <p><b>The problem</b>Hours of live stream hide a few seconds worth clipping, and each platform has its own size, caption and tagging rules.</p>
+        <p><b>How it works</b>The run guide for a clipping tool that watches a stream's chat, face and voice for spikes, then cuts vertical 1080&times;1920 clips with word-by-word captions, a title card and leveled loudness. A paired hook-finder skill scores title options. Before any upload, a check blocks clips missing a required tag or with the streamer's face off center.</p>
+      </li>
+    </ol>
+    <p class="parts-foot">I also use skills from outside sources, such as open-source writing and design checklists, but only the ones above are my own designs. Store accounts, keys and file locations are left out.</p>
   </section>
 
   <section class="field" id="field">
@@ -668,7 +828,7 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
       <figure class="ev-viewer">
         <div class="ev-frame">
           <img class="ev-poster" src="viewers/chevron/poster.webp" alt="" width="1200" height="510" decoding="async">
-          <iframe data-src="viewers/chevron/index.html" title="Chevron wedding set, live 3D model"></iframe>
+          <iframe tabindex="-1" data-src="viewers/chevron/index.html" title="Chevron wedding set, live 3D model"></iframe>
           <span class="ev-load" aria-hidden="true"><i></i>Loading 3D</span>
         </div>
         <figcaption><b>Chevron wedding set.</b> A platinum band built to nest against the client's marquise engagement ring, shown together. Fully constructed in CAD by Claude. Drag to turn.</figcaption>
@@ -676,7 +836,7 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
       <figure class="ev-viewer">
         <div class="ev-frame">
           <img class="ev-poster" src="viewers/band/poster.webp" alt="" width="1200" height="510" decoding="async">
-          <iframe data-src="viewers/band/index.html" title="Black and white diamond band, live 3D model"></iframe>
+          <iframe tabindex="-1" data-src="viewers/band/index.html" title="Black and white diamond band, live 3D model"></iframe>
           <span class="ev-load" aria-hidden="true"><i></i>Loading 3D</span>
         </div>
         <figcaption><b>Black &amp; White band.</b> A men's 8 mm platinum band with 15 diamonds, white across the top and black in the side plaques. Fully constructed in CAD by Claude. Drag to turn.</figcaption>
@@ -684,14 +844,13 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
     </div>
   </section>
 
-  <footer id="contact">
+</main>
+<footer id="contact">
     <span>Mark Elwood, San Jose CA</span>
     <a href="tel:+14085838657" style="font-variant-numeric:tabular-nums">(408) 583-8657</a>
     <a href="mailto:Markelwo159@gmail.com">Markelwo159@gmail.com</a>
     <a href="https://www.linkedin.com/in/markelwood-ai/" target="_blank" rel="noopener">LinkedIn</a>
   </footer>
-
-</div>
 
 <script>
 (function(){
@@ -753,12 +912,12 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
       tools:"Python, directed by Claude \u00b7 API response checks \u00b7 responsible disclosure",
       replaced:"An integration built without anyone checking what the supplier's API was really sending out, with the exposed settings left public.",
       flow:[["Supplier API","public product data"],["Check + report","directed by Claude"],["Fixed","by the supplier's IT"]] },
-    { key:"tryon", title:"Virtual Try On", tagline:"Live face tracking, turned into a real time earring preview",
+    { key:"tryon", title:"Virtual Try On", tagline:"A ring or an earring on the shopper, at its estimated real size",
       problem:"No reliable way for a customer to judge the actual size or fit of a piece of jewelry before purchase.",
-      build:"Face landmark detection runs entirely client side; no image is ever uploaded. The iris, a near constant 11.7mm across adults, serves as the scale reference for sizing the earring against the face. Verified accurate to roughly a 45 degree head turn, the working range for a phone held at arm's length.",
-      tools:"Google MediaPipe, directed by Claude · on device only, nothing sent to a server",
+      build:"A camera page opens from the product page, and it asks for consent before the camera starts. Google MediaPipe finds the hand or the face. A ring is fitted to the finger's measured edges and scaled from the product's own known size; an earring is scaled from the iris, about 11.7\u00a0mm tall in adults, corrected for head turn and distance from the camera. The photo goes to the store's own server, the jewelry is placed, and the photo is deleted right away.",
+      tools:"Google MediaPipe and OpenCV, directed by Claude \u00b7 the store's own image server \u00b7 a consent screen before the camera",
       replaced:"No equivalent existed on the site. The alternative was guesswork, or a staff made mockup.",
-      flow:[["Camera","on device only"],["Face + iris scale","directed by Claude"],["Earring preview","on screen only"]] },
+      flow:[["Camera","after consent"],["Hand or face scale","directed by Claude"],["Preview","photo deleted"]] },
     { key:"imagegen", title:"Image Generation", tagline:"A text prompt, engineered into usable marketing imagery",
       problem:"Lifestyle and banner imagery for a catalog this size would otherwise require a photo shoot for every piece, never realistic here. An underspecified prompt produces generic, inconsistent output by default.",
       build:"Composition, lighting, and material are specified to the level a photographer would brief a set: how the metal should catch light, how fabric falls, where the eye lands. Gemini generates against that specification; nothing is approved until it is checked against the real product and against the store's rule barring a repeated pose or setup.",
@@ -856,28 +1015,13 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
  },
  "tryon": {
   "steps": [
-   [
-    "Capture",
-    "The browser opens the front camera. Frames are processed on the device and never uploaded."
-   ],
-   [
-    "Landmarks",
-    "Google MediaPipe's face landmark model runs in the browser on every frame, locating the face, the irises and the ear region."
-   ],
-   [
-    "Scale",
-    "Iris diameter, a near constant 11.7 mm across adults, converts pixels to millimeters, so the earring is drawn at its true physical size."
-   ],
-   [
-    "Render",
-    "The earring is anchored at the earlobe and follows head pose, verified accurate to roughly a 45 degree turn."
-   ],
-   [
-    "Present",
-    "A sizing estimate note stays on screen at all times, and pinch zoom enlarges the whole picture, never the earring alone, so the scale stays honest."
-   ]
+   ["Consent", "Before the camera starts, the page says what happens to the photo: it is sent to the store's server to place the jewelry and deleted right away, and no face or ear measurements are kept."],
+   ["Landmarks", "Google MediaPipe finds the hand, or the face and irises. An outline on screen guides pose and distance, and the shutter unlocks only once the pose is right."],
+   ["Scale", "Earrings: iris height, about 11.7 mm in adults, converts pixels to millimeters, corrected for head turn and camera distance. Rings: the finger's edges are measured in the photo and the ring is scaled from the product's own known size."],
+   ["Place", "The jewelry is drawn from a cut-out of the real product photo. A variant without its own photo gets no try-on, rather than showing a different metal in its place."],
+   ["Present", "A note that size is an estimate stays on screen and on every saved picture, and pinch zoom enlarges the whole picture, never the jewelry alone. A Report a problem button sends an opt-in close-up when placement is off."]
   ],
-  "eng": "JavaScript with MediaPipe running in WebAssembly, directed by Claude. No server component; verified on physical phones."
+  "eng": "Python on the store's own server (MediaPipe, OpenCV) behind a phone camera page in JavaScript, directed by Claude. Checked on physical phones; on a real ear the earring scale matched a ruler reading of 68 mm."
  },
  "imagegen": {
   "steps": [
@@ -1037,7 +1181,7 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
     btn.setAttribute("role","tab");
     btn.setAttribute("aria-selected", i===0 ? "true":"false");
     btn.setAttribute("data-key", s.key);
-    btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24">'+ICONS[s.key]+'</svg>' +
+    btn.innerHTML = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">'+ICONS[s.key]+'</svg>' +
       '<span class="tt"><b>'+s.title+'</b><span>'+s.tagline+'</span></span>';
     btn.addEventListener("click", function(e){ select(s.key); burst(e.clientX, e.clientY); });
     tabs.appendChild(btn);
@@ -1123,6 +1267,11 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
   }
 
   var showcaseTimer = null;
+
+  // links such as "How it works" in Latest builds open their system's tab
+  Array.prototype.forEach.call(document.querySelectorAll("[data-open]"), function(a){
+    a.addEventListener("click", function(){ select(a.getAttribute("data-open")); });
+  });
 
   function select(key){
     var s = systems.filter(function(x){ return x.key===key; })[0];
@@ -1265,7 +1414,7 @@ footer a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border
     b.textContent = String(i+1);
     b.setAttribute("role","tab");
     b.setAttribute("aria-selected", i===0 ? "true" : "false");
-    b.setAttribute("aria-label", "Jump to " + s.t);
+    b.setAttribute("aria-label", "Step " + (i+1) + ": " + s.t);
     b.addEventListener("click", function(e){
       e.stopPropagation();
       if(i !== liveStep) go(i > liveStep ? 1 : -1, i, true);
